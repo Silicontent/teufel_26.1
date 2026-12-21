@@ -1,4 +1,7 @@
 # Teufel Sechs: The Ultimatum
+
+**_You are making a terrible mistake._**
+
 The sixth and final version of the "Pain Pack," a complete overhaul of Minecraft that makes it as difficult as possible. No, you don't have to play the other versions of the mod first.
 
 Originally a port of Teufel Fünf, the fifth pack in the [Teufel series](https://github.com/Silicontent/teufel_collection) of Minecraft Bedrock addons.
