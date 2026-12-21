@@ -1,0 +1,37 @@
+package co.silicontent.teufel.itemtab;
+
+import co.silicontent.teufel.TeufelMod;
+import co.silicontent.teufel.item.ModItems;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+public class ModCreativeModeTabs {
+	public static final CreativeModeTab FLOURITE_ITEM_TAB = Registry.register(
+			BuiltInRegistries.CREATIVE_MODE_TAB,
+			TeufelMod.id("fluorite_items"),
+			FabricCreativeModeTab.builder()
+					.icon(() -> new ItemStack(ModItems.FLUORITE))
+					.title(Component.translatable("tab.teufel.fluorite_items"))
+					.displayItems((parameters, output) -> {
+						output.accept(ModItems.FLUORITE);
+						output.accept(ModItems.RAW_FLUORITE);
+					}).build());
+
+	public static final CreativeModeTab FLOURITE_BLOCK_TAB = Registry.register(
+			BuiltInRegistries.CREATIVE_MODE_TAB,
+			TeufelMod.id("fluorite_blocks"),
+			FabricCreativeModeTab.builder()
+					.icon(() -> new ItemStack(ModItems.RAW_FLUORITE))
+					.title(Component.translatable("tab.teufel.fluorite_blocks"))
+					.displayItems((parameters, output) -> {
+						output.accept(ModItems.RAW_FLUORITE);
+					}).build());
+
+	public static void registerModCreativeModeTabs() {
+		TeufelMod.LOGGER.info("Registering creative mode tabs for " + TeufelMod.MOD_ID);
+	}
+}
