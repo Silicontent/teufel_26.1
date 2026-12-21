@@ -1,6 +1,7 @@
 package co.silicontent.teufel.itemtab;
 
 import co.silicontent.teufel.TeufelMod;
+import co.silicontent.teufel.block.ModBlocks;
 import co.silicontent.teufel.item.ModItems;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -25,10 +26,13 @@ public class ModCreativeModeTabs {
 			BuiltInRegistries.CREATIVE_MODE_TAB,
 			TeufelMod.id("fluorite_blocks"),
 			FabricCreativeModeTab.builder()
-					.icon(() -> new ItemStack(ModItems.RAW_FLUORITE))
+					.icon(() -> new ItemStack(ModBlocks.FLUORITE_BLOCK))
 					.title(Component.translatable("tab.teufel.fluorite_blocks"))
 					.displayItems((parameters, output) -> {
-						output.accept(ModItems.RAW_FLUORITE);
+						output.accept(ModBlocks.FLUORITE_BLOCK);
+						output.accept(ModBlocks.RAW_FLUORITE_BLOCK);
+						output.accept(ModBlocks.FLUORITE_ORE);
+						output.accept(ModBlocks.DEEPSLATE_FLUORITE_ORE);
 					}).build());
 
 	public static void registerModCreativeModeTabs() {

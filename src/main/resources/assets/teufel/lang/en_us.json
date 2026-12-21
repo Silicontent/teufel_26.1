@@ -1,6 +1,12 @@
 {
 	"item.teufel.fluorite": "Fluorite",
 	"item.teufel.raw_fluorite": "Raw Fluorite",
+
+	"block.teufel.fluorite_block": "Block of Fluorite",
+	"block.teufel.raw_fluorite_block": "Block of Raw Fluorite",
+	"block.teufel.fluorite_ore": "Fluorite Ore",
+	"block.teufel.deepslate_fluorite_ore": "Deepslate Fluorite Ore",
+
 	"tab.teufel.fluorite_items": "Fluorite Tutorial Items",
 	"tab.teufel.fluorite_blocks": "Fluorite Tutorial Blocks"
 }

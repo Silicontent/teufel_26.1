@@ -1,5 +1,6 @@
 package co.silicontent.teufel;
 
+import co.silicontent.teufel.block.ModBlocks;
 import co.silicontent.teufel.item.ModItems;
 import co.silicontent.teufel.itemtab.ModCreativeModeTabs;
 import net.fabricmc.api.ModInitializer;
@@ -15,8 +16,15 @@ public class TeufelMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		/*
+		 The following methods cause all the constants within their classes to be defined, registering everything
+		 they contain on initialization. On their own, these methods do nothing except log that they are running,
+		 which can be useful for debugging when crashes happen during initialization.
+		*/
+
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 		ModItems.registerModItems();
+		ModBlocks.registerModBlocks();
 	}
 
 	/**
