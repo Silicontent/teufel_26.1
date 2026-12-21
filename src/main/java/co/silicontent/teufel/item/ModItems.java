@@ -18,7 +18,7 @@ public class ModItems {
 
 
 	/**
-	 * Using some name and item properties, an item is registered with Minecraft so that it can appear and
+	 * Using some name and item properties, register an item with Minecraft so that it can appear and
 	 * be used in-game.
 	 * @param name the simple ID of the item, as used in commands and with advanced tooltips active
 	 * @param function the specific properties of the item, if there are any
