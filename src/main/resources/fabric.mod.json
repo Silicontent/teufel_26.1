@@ -3,23 +3,23 @@
 	"id": "teufel",
 	"version": "${version}",
 	"name": "Teufel Sechs: The Ultimatum",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "You are making a terrible mistake.\nThis mod completely overhauls Minecraft to make it as difficult as humanly possible. It should not be played with other content mods.",
 	"authors": [
-		"Me!"
+		"Silicontent"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://silicontent.co",
+		"sources": "https://github.com/Silicontent/teufel_26.1"
 	},
-	"license": "CC0-1.0",
+	"license": "GPL-3.0",
 	"icon": "assets/teufel/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"co.silicontent.teufel.TeufelSechsTheUltimatum"
+			"co.silicontent.teufel.TeufelMod"
 		],
 		"fabric-datagen": [
-			"co.silicontent.teufel.TeufelSechsTheUltimatumDataGenerator"
+			"co.silicontent.teufel.TeufelModDataGenerator"
 		]
 	},
 	"mixins": [
