@@ -2,7 +2,6 @@ package co.silicontent.teufel.mixin.passive;
 
 import co.silicontent.teufel.TeufelMod;
 import co.silicontent.teufel.item.ModItems;
-import net.minecraft.server.level.ServerEntityGetter;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,7 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 @Mixin(Animal.class)
 public abstract class HostileAnimalMixin extends AgeableMob {
