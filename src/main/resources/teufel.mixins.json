@@ -3,6 +3,8 @@
 	"package": "co.silicontent.teufel.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"passive.CowMixin",
+		"passive.HostileAnimalMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

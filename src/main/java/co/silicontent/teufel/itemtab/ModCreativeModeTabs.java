@@ -19,7 +19,8 @@ public class ModCreativeModeTabs {
 					.title(Component.translatable("tab.teufel.fluorite_items"))
 					.displayItems((parameters, output) -> {
 						output.accept(ModItems.FLUORITE);
-						output.accept(ModItems.RAW_FLUORITE);
+						output.accept(ModItems.PEACE_ESSENCE);
+						output.accept(ModItems.PAIN_ESSENCE);
 					}).build());
 
 	public static final CreativeModeTab FLUORITE_BLOCK_TAB = Registry.register(

@@ -1,6 +1,8 @@
 {
 	"item.teufel.fluorite": "Fluorite",
-	"item.teufel.raw_fluorite": "Raw Fluorite",
+
+	"item.teufel.peace_essence": "§aEssence of Peace",
+	"item.teufel.pain_essence": "§aEssence of Pain",
 
 	"block.teufel.fluorite_block": "Block of Fluorite",
 	"block.teufel.raw_fluorite_block": "Block of Raw Fluorite",
