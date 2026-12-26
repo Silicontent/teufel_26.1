@@ -1,6 +1,5 @@
 package co.silicontent.teufel.mixin.passive;
 
-import co.silicontent.teufel.TeufelMod;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -42,7 +41,7 @@ public abstract class CowMixin extends HostileAnimalMixin {
 		this.getCommonGoals().add(new WrappedGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F)));
 		this.getCommonGoals().add(new WrappedGoal(7, new RandomLookAroundGoal(this)));
 
-		this.getHostileGoals().add(new WrappedGoal(1, new MeleeAttackGoal(this, 3.0, true)));
+		this.getHostileGoals().add(new WrappedGoal(1, new MeleeAttackGoal(this, 1.5, true)));
 
 		this.getPassiveGoals().add(new WrappedGoal(1, new PanicGoal(this, 2.0)));
 		//this.getPassiveGoals().add(new WrappedGoal(2, new BreedGoal(this, 1.0)));

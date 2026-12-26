@@ -7,6 +7,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
@@ -23,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 @Mixin(Animal.class)
 public abstract class HostileAnimalMixin extends AgeableMob {
@@ -50,6 +53,8 @@ public abstract class HostileAnimalMixin extends AgeableMob {
 	protected HostileAnimalMixin(EntityType<? extends AgeableMob> type, Level level) {
 		super(type, level);
 	}
+
+	// GOAL HANDLING ==============================================================================
 
 	/**
 	 * This method is overwritten by subclasses to add their own goals into each of the three defined goal lists.
@@ -93,15 +98,25 @@ public abstract class HostileAnimalMixin extends AgeableMob {
 	@Unique
 	private void updateGoalSelector(ArrayList<WrappedGoal> goals) {
 		// remove goals that aren't in the given list or aren't common goals
-		//this.goalSelector.getAvailableGoals().stream().filter(g -> !(goals.contains(g) || this.getCommonGoals().contains(g))).forEach(this.goalSelector::removeGoal);
-		this.goalSelector.removeAllGoals(g -> !(goals.contains(g) || this.getCommonGoals().contains(g)));
+		this.removeWrappedGoals(g -> !(goals.contains(g) || this.getCommonGoals().contains(g)));
 		// add goals from given list
 		for (WrappedGoal g : goals) {
 			this.goalSelector.addGoal(g.getPriority(), g.getGoal());
 		}
 	}
 
-	// BEHAVIOR STATES ============================================================================
+	/**
+	 * Modified version of {@code removeAllGoals()} in {@link GoalSelector} that checks {@link WrappedGoal} objects
+	 * instead of {@link Goal} objects. This is because the goal lists contained here hold {@link WrappedGoal}
+	 * objects, which isn't easily compatible with my implementation of behavior switching.
+	 * @param predicate the condition to test each goal against
+	 */
+	@Unique
+	public void removeWrappedGoals(final Predicate<WrappedGoal> predicate) {
+		this.goalSelector.getAvailableGoals().removeIf(predicate);
+	}
+
+	// BEHAVIOR SWITCHING =========================================================================
 	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
 	private void addPassiveData(ValueOutput output, CallbackInfo ci) {
 		output.putBoolean("Passive", this.isPassive());
@@ -154,27 +169,6 @@ public abstract class HostileAnimalMixin extends AgeableMob {
 		}
 	}
 
-	// SETTERS ====================================================================================
-	@Unique
-	public void setCommonGoals(ArrayList<WrappedGoal> goals) {
-		this.commonGoals = goals;
-	}
-
-	@Unique
-	public void setHostileGoals(ArrayList<WrappedGoal> goals) {
-		this.hostileGoals = goals;
-	}
-
-	@Unique
-	public void setPassiveGoals(ArrayList<WrappedGoal> goals) {
-		this.passiveGoals = goals;
-	}
-
-	@Unique
-	public void setPassive(boolean passive) {
-		this.passive = passive;
-	}
-
 	// GETTERS ====================================================================================
 	@Unique
 	public ArrayList<WrappedGoal> getCommonGoals() {
@@ -194,5 +188,26 @@ public abstract class HostileAnimalMixin extends AgeableMob {
 	@Unique
 	public boolean isPassive() {
 		return this.passive;
+	}
+
+	// SETTERS ====================================================================================
+	@Unique
+	public void setCommonGoals(ArrayList<WrappedGoal> goals) {
+		this.commonGoals = goals;
+	}
+
+	@Unique
+	public void setHostileGoals(ArrayList<WrappedGoal> goals) {
+		this.hostileGoals = goals;
+	}
+
+	@Unique
+	public void setPassiveGoals(ArrayList<WrappedGoal> goals) {
+		this.passiveGoals = goals;
+	}
+
+	@Unique
+	public void setPassive(boolean passive) {
+		this.passive = passive;
 	}
 }
